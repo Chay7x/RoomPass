@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoomPass — Student Housing for Bologna Erasmus</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --coral:#FF5A5F;--coral-h:#E84448;--coral-light:#FFF0F0;--coral-mid:#FFD6D7;
+  --emerald:#10B981;--emerald-light:#ECFDF5;--emerald-mid:#A7F3D0;
+  --bg:#F7F5F2;--white:#FFFFFF;--surface:#F0EDE9;--surface2:#E8E4DF;
+  --border:#E2DDD8;--border2:#CEC9C2;
+  --text:#1C1917;--text2:#78716C;--text3:#A8A29E;
+  --blue:#3B82F6;--blue-light:#EFF6FF;
+  --amber:#F59E0B;--amber-light:#FFFBEB;
+  --sidebar:260px;--topbar:64px;
+}
+html{font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);scroll-behavior:smooth}
+body{min-height:100vh;overflow-x:hidden}
+
+/* ═══ SIDEBAR ═══ */
+.sidebar{position:fixed;top:0;left:0;width:var(--sidebar);height:100vh;background:var(--white);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;padding:0}
+.sidebar-logo{padding:22px 24px 16px;border-bottom:1px solid var(--border)}
+.logo-mark{font-family:'Outfit',sans-serif;font-size:24px;font-weight:900;letter-spacing:-0.5px;color:var(--text)}
+.logo-mark em{color:var(--coral);font-style:normal}
+.logo-sub{font-size:11px;color:var(--text3);margin-top:2px;font-weight:500;letter-spacing:0.3px}
+.sidebar-uni{margin:12px 16px;background:linear-gradient(135deg,#8B0000,#B91C1C);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:8px}
+.uni-icon{font-size:18px}
+.uni-name{font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,0.9);line-height:1.3}
+.uni-sub{font-size:9px;color:rgba(255,180,180,0.8);margin-top:1px}
+.sidebar-nav{flex:1;padding:8px 12px;overflow-y:auto}
+.nav-section-label{font-family:'Outfit',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--text3);padding:12px 8px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer;transition:all .18s;margin-bottom:2px;text-decoration:none;color:var(--text2)}
+.nav-item:hover{background:var(--surface);color:var(--text)}
+.nav-item.active{background:var(--coral-light);color:var(--coral)}
+.nav-item.active .nav-label{font-weight:600}
+.nav-ico{font-size:18px;width:22px;text-align:center;flex-shrink:0}
+.nav-label{font-family:'Outfit',sans-serif;font-size:13px;font-weight:500}
+.nav-badge{margin-left:auto;background:var(--coral);color:white;border-radius:24px;padding:1px 7px;font-size:10px;font-weight:700;font-family:'Outfit',sans-serif}
+.sidebar-profile{padding:14px 16px;border-top:1px solid var(--border)}
+.profile-row{display:flex;align-items:center;gap:10px;cursor:pointer;padding:8px;border-radius:10px;transition:background .15s}
+.profile-row:hover{background:var(--surface)}
+.profile-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--coral-light),var(--coral-mid));display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;color:var(--coral);flex-shrink:0;position:relative}
+.profile-check{position:absolute;bottom:-1px;right:-1px;background:var(--emerald);border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center;font-size:8px;border:1.5px solid white}
+.profile-name{font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:var(--text)}
+.profile-status{font-size:11px;color:var(--emerald);font-weight:500}
+
+/* ═══ MAIN ═══ */
+.main{margin-left:var(--sidebar);min-height:100vh;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(247,245,242,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 32px;height:var(--topbar);display:flex;align-items:center;gap:16px}
+.topbar-search{flex:1;max-width:420px;position:relative}
+.ts-input{width:100%;background:var(--white);border:1.5px solid var(--border);border-radius:24px;padding:9px 16px 9px 40px;font-size:13px;color:var(--text);font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.ts-input:focus{border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,90,95,.1)}
+.ts-input::placeholder{color:var(--text3)}
+.ts-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--text3)}
+.topbar-filters{display:flex;gap:6px;overflow-x:auto}
+.topbar-filters::-webkit-scrollbar{display:none}
+.tf-pill{background:var(--white);border:1.5px solid var(--border);border-radius:24px;padding:6px 14px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;color:var(--text2);cursor:pointer;white-space:nowrap;transition:all .18s}
+.tf-pill:hover{border-color:var(--coral-mid);color:var(--coral)}
+.tf-pill.active{background:var(--coral);border-color:var(--coral);color:white}
+.topbar-right{display:flex;gap:8px;margin-left:auto}
+.tb-btn{width:36px;height:36px;border-radius:50%;background:var(--white);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:all .15s;position:relative}
+.tb-btn:hover{border-color:var(--coral-mid)}
+.notif-pip{position:absolute;top:7px;right:7px;width:7px;height:7px;background:var(--coral);border-radius:50%;border:1.5px solid var(--white)}
+
+/* ═══ LAYOUT BODY ═══ */
+.layout{display:grid;grid-template-columns:1fr 320px;gap:0;flex:1}
+.feed-col{border-right:1px solid var(--border);min-height:calc(100vh - var(--topbar))}
+.right-col{padding:24px 20px;position:sticky;top:var(--topbar);height:calc(100vh - var(--topbar));overflow-y:auto}
+.right-col::-webkit-scrollbar{display:none}
+
+/* ═══ HERO BANNER ═══ */
+.hero-banner{background:var(--white);border-bottom:1px solid var(--border);padding:28px 32px 24px;position:relative;overflow:hidden}
+.hero-banner::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(255,90,95,.08) 0%,transparent 70%);pointer-events:none}
+.hero-banner::after{content:'';position:absolute;bottom:-40px;left:30%;width:200px;height:200px;background:radial-gradient(circle,rgba(16,185,129,.06) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:640px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:var(--emerald-light);color:var(--emerald);border:1px solid var(--emerald-mid);border-radius:24px;padding:4px 12px;font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.3px;margin-bottom:14px}
+.hero-title{font-family:'Outfit',sans-serif;font-size:36px;font-weight:900;line-height:1.1;letter-spacing:-0.5px;color:var(--text);margin-bottom:10px}
+.hero-title em{color:var(--coral);font-style:normal}
+.hero-desc{font-size:15px;color:var(--text2);line-height:1.6;margin-bottom:20px;max-width:520px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn-primary{background:var(--coral);color:white;border:none;border-radius:12px;padding:11px 22px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(255,90,95,.3)}
+.btn-primary:hover{background:var(--coral-h);transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,90,95,.35)}
+.btn-secondary{background:var(--white);color:var(--text);border:1.5px solid var(--border);border-radius:12px;padding:11px 22px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-secondary:hover{border-color:var(--coral-mid);color:var(--coral)}
+.hero-stats{display:flex;gap:24px;margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
+.hstat{text-align:left}
+.hstat-n{font-family:'Outfit',sans-serif;font-size:22px;font-weight:800;color:var(--text);display:block}
+.hstat-l{font-size:11px;color:var(--text2);margin-top:1px}
+
+/* ═══ HANDOFF MATCH ═══ */
+.handoff-match{margin:20px 32px;background:linear-gradient(135deg,#FFF5F5,#FFFBF0);border:1.5px solid var(--coral-mid);border-radius:16px;padding:16px 20px;position:relative;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.handoff-match:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,90,95,.12)}
+.handoff-match::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--coral),var(--amber))}
+.hm-label{font-family:'Outfit',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--coral);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.hm-row{display:flex;align-items:center;gap:16px}
+.hm-user{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.hm-av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;flex-shrink:0;border:2px solid white}
+.hm-info{min-width:0}
+.hm-name{font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;color:var(--text)}
+.hm-sub{font-size:12px;color:var(--text2);margin-top:2px}
+.hm-arrow{font-size:28px;color:var(--coral);flex-shrink:0;animation:arrowPulse 1.6s ease-in-out infinite}
+@keyframes arrowPulse{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.hm-btn{background:var(--coral);color:white;border:none;border-radius:24px;padding:10px 22px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .18s;flex-shrink:0;box-shadow:0 3px 10px rgba(255,90,95,.3)}
+.hm-btn:hover{background:var(--coral-h);transform:scale(1.03)}
+.hm-badge{display:inline-flex;align-items:center;gap:4px;background:var(--coral-light);color:var(--coral);border:1px solid var(--coral-mid);border-radius:24px;padding:2px 8px;font-family:'Outfit',sans-serif;font-size:9px;font-weight:700;margin-left:6px}
+
+/* ═══ FEED SECTION HEADER ═══ */
+.feed-section-hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 32px 12px;border-bottom:1px solid var(--border)}
+.fsh-title{font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;color:var(--text)}
+.fsh-count{font-size:12px;color:var(--text3)}
+.fsh-sort{font-size:12px;color:var(--text2);cursor:pointer;display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;border:1px solid var(--border);transition:all .15s}
+.fsh-sort:hover{border-color:var(--coral-mid);color:var(--coral)}
+
+/* ═══ ROOM CARD (web) ═══ */
+.rcard{background:var(--white);border-bottom:1px solid var(--border);transition:background .15s}
+.rcard:hover{background:#FEFEFE}
+.rcard-inner{display:grid;grid-template-columns:300px 1fr;min-height:200px}
+.rcard-media{position:relative;overflow:hidden;background:var(--surface)}
+.car-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.rcard:hover .car-img{transform:scale(1.03)}
+.media-nav{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 10px;opacity:0;transition:opacity .2s}
+.rcard-media:hover .media-nav{opacity:1}
+.mnav-btn{width:32px;height:32px;background:rgba(255,255,255,.88);border:none;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:all .15s}
+.mnav-btn:hover{background:white;transform:scale(1.08)}
+.media-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+.mdot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.5);transition:all .25s}
+.mdot.active{background:white;width:16px;border-radius:3px}
+.media-pills{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start}
+.live-pill{background:#EF4444;color:white;border-radius:24px;padding:5px 10px;font-family:'Outfit',sans-serif;font-size:10px;font-weight:700;display:flex;align-items:center;gap:5px;cursor:pointer}
+.live-dot{width:7px;height:7px;border-radius:50%;background:white;animation:blink .9s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+.vt-pill{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.6);color:var(--text);border-radius:24px;padding:5px 10px;font-family:'Outfit',sans-serif;font-size:10px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;transition:all .15s}
+.vt-pill:hover{background:white}
+.pass-tag{position:absolute;bottom:10px;left:10px;background:var(--coral);color:white;border-radius:24px;padding:5px 12px;font-family:'Outfit',sans-serif;font-size:10px;font-weight:700}
+.rcard-body{padding:20px 24px;display:flex;flex-direction:column}
+.rcard-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.poster-row{display:flex;align-items:center;gap:10px}
+.poster-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;flex-shrink:0;border:2px solid transparent}
+.poster-av.coral-ring{border-color:var(--coral)}
+.poster-name{font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:var(--text)}
+.poster-time{font-size:11px;color:var(--text3)}
+.card-actions-top{display:flex;gap:6px}
+.icon-action{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:all .15s}
+.icon-action:hover{border-color:var(--coral-mid);background:var(--coral-light)}
+.price-title-row{margin-bottom:6px}
+.room-price{font-family:'Outfit',sans-serif;font-size:26px;font-weight:900;color:var(--text);line-height:1}
+.room-price span{font-size:14px;font-weight:400;color:var(--text2)}
+.room-title{font-size:15px;font-weight:500;color:var(--text);margin-top:3px}
+.room-loc{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:4px;margin:6px 0 10px}
+.dates-row{display:flex;gap:8px;margin-bottom:12px}
+.dchip{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:5px 10px}
+.dchip-l{font-size:9px;color:var(--text3);font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:0.3px;text-transform:uppercase}
+.dchip-v{font-size:12px;font-weight:600;color:var(--text);font-family:'Outfit',sans-serif}
+.tags-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tag{background:var(--surface);color:var(--text2);border-radius:8px;padding:4px 9px;font-size:11px;border:1px solid var(--border)}
+.tag-pass{background:var(--coral-light);color:var(--coral);border-color:var(--coral-mid);font-weight:600}
+.tag-walk{background:var(--emerald-light);color:var(--emerald);border-color:var(--emerald-mid)}
+.card-footer{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:14px;border-top:1px solid var(--border)}
+.action-btn{display:flex;align-items:center;gap:5px;background:none;border:none;color:var(--text2);font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;padding:7px 10px;border-radius:8px;transition:all .15s}
+.action-btn:hover{background:var(--surface);color:var(--text)}
+.action-btn .ico{font-size:18px;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.action-btn.liked{color:var(--coral)}
+.action-btn.liked .ico{transform:scale(1.2)}
+.spacer{flex:1}
+.msg-btn{background:var(--coral);color:white;border:none;border-radius:24px;padding:9px 20px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .18s;box-shadow:0 3px 10px rgba(255,90,95,.25)}
+.msg-btn:hover{background:var(--coral-h);transform:translateY(-1px);box-shadow:0 5px 16px rgba(255,90,95,.3)}
+.msg-btn.emerald{background:var(--emerald);box-shadow:0 3px 10px rgba(16,185,129,.25)}
+.msg-btn.emerald:hover{background:#0DA271;box-shadow:0 5px 16px rgba(16,185,129,.3)}
+
+/* BADGES */
+.vbadge{display:inline-flex;align-items:center;gap:3px;font-family:'Outfit',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.3px;padding:2px 7px;border-radius:24px;margin-left:5px;vertical-align:middle;white-space:nowrap}
+.vb-student{background:var(--emerald-light);color:var(--emerald);border:1px solid var(--emerald-mid)}
+.vb-owner{background:var(--blue-light);color:var(--blue);border:1px solid #BFDBFE}
+.vb-agency{background:#FFF7ED;color:#EA580C;border:1px solid #FED7AA}
+.vb-dorm{background:var(--amber-light);color:#D97706;border:1px solid #FDE68A}
+
+/* ═══ LOOKING CARD ═══ */
+.lcard{background:var(--white);border-bottom:1px solid var(--border);padding:24px 32px}
+.lcard-inner{max-width:680px}
+.lcard-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.lcard-av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;flex-shrink:0;border:2px solid var(--coral)}
+.looking-tag{background:var(--blue-light);color:var(--blue);border:1px solid #BFDBFE;border-radius:24px;padding:4px 10px;font-family:'Outfit',sans-serif;font-size:9px;font-weight:700;margin-left:auto;white-space:nowrap}
+.lcard-text{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:14px}
+.lcard-needs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.need-pill{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:5px 12px;font-size:12px;color:var(--text2)}
+.lcard-footer{display:flex;align-items:center;gap:10px}
+.have-btn{background:var(--emerald);color:white;border:none;border-radius:24px;padding:9px 20px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(16,185,129,.25);transition:all .18s}
+.have-btn:hover{background:#0DA271;transform:translateY(-1px)}
+
+/* ═══ RIGHT SIDEBAR ═══ */
+.rs-section{margin-bottom:24px}
+.rs-title{font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
+.rs-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px;transition:border-color .15s,box-shadow .15s;cursor:pointer}
+.rs-card:hover{border-color:var(--coral-mid);box-shadow:0 4px 16px rgba(255,90,95,.08)}
+.rs-card-price{font-family:'Outfit',sans-serif;font-size:16px;font-weight:800;color:var(--text)}
+.rs-card-title{font-size:12px;color:var(--text2);margin:2px 0 6px}
+.rs-card-img{width:100%;height:90px;border-radius:10px;object-fit:cover;display:block;margin-bottom:10px}
+.rs-card-meta{display:flex;align-items:center;justify-content:space-between}
+.rs-match-card{background:linear-gradient(135deg,#FFF5F5,#FFFBF0);border:1.5px solid var(--coral-mid);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:all .15s}
+.rs-match-card:hover{box-shadow:0 4px 16px rgba(255,90,95,.1)}
+.rs-match-label{font-family:'Outfit',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--coral);margin-bottom:8px}
+.rs-match-row{display:flex;align-items:center;gap:8px}
+.rs-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;flex-shrink:0}
+.rs-arrow{font-size:16px;color:var(--coral);flex:1;text-align:center}
+.rs-name{font-size:12px;font-weight:600;color:var(--text);font-family:'Outfit',sans-serif}
+.rs-sub{font-size:10px;color:var(--text2)}
+.rs-connect-btn{background:var(--coral);color:white;border:none;border-radius:24px;padding:5px 12px;font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;cursor:pointer;margin-top:10px;width:100%;transition:all .15s}
+.rs-connect-btn:hover{background:var(--coral-h)}
+.rs-map{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;height:140px;position:relative;overflow:hidden;cursor:pointer;margin-bottom:10px}
+.rs-map-bg{position:absolute;inset:0;background:linear-gradient(135deg,#F0EDE8,#E8E4DE)}
+.rs-map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(160,150,140,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(160,150,140,.15) 1px,transparent 1px);background-size:20px 20px}
+.rs-map-lbl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;color:var(--text2);letter-spacing:0.3px}
+.map-pin{position:absolute;font-size:18px;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+.map-pin:hover{transform:scale(1.3) translateY(-2px)}
+.post-cta{background:linear-gradient(135deg,var(--coral),#FF8C6E);border-radius:14px;padding:16px;color:white;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.post-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,90,95,.25)}
+.post-cta-title{font-family:'Outfit',sans-serif;font-size:15px;font-weight:800;margin-bottom:4px}
+.post-cta-sub{font-size:12px;opacity:0.85;margin-bottom:12px;line-height:1.4}
+.post-cta-btn{background:white;color:var(--coral);border:none;border-radius:24px;padding:8px 18px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s}
+.post-cta-btn:hover{background:rgba(255,255,255,.9)}
+
+/* ═══ PAGES ═══ */
+.page{display:none}
+.page.active{display:block}
+
+/* ═══ CHAT PAGE ═══ */
+.chat-layout{display:grid;grid-template-columns:340px 1fr;height:calc(100vh - var(--topbar));background:var(--white)}
+.chat-list-col{border-right:1px solid var(--border);display:flex;flex-direction:column}
+.chat-list-hdr{padding:20px;border-bottom:1px solid var(--border)}
+.chat-list-title{font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;color:var(--text);margin-bottom:12px}
+.chat-search{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:9px 14px;font-size:13px;color:var(--text);font-family:'Inter',sans-serif;outline:none;transition:border-color .2s}
+.chat-search:focus{border-color:var(--coral)}
+.chat-search::placeholder{color:var(--text3)}
+.chat-items{flex:1;overflow-y:auto}
+.chat-items::-webkit-scrollbar{width:4px}
+.chat-items::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.chat-section-lbl{padding:12px 20px 6px;font-family:'Outfit',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--text3)}
+.chat-item{display:flex;align-items:center;gap:12px;padding:12px 20px;cursor:pointer;transition:background .15s;border-bottom:1px solid var(--border)}
+.chat-item:hover,.chat-item.active{background:var(--coral-light)}
+.chat-av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;flex-shrink:0;position:relative}
+.online-dot{position:absolute;bottom:1px;right:1px;width:11px;height:11px;background:var(--emerald);border-radius:50%;border:2px solid var(--white)}
+.ci-info{flex:1;min-width:0}
+.ci-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.ci-name{font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:var(--text)}
+.ci-time{font-size:11px;color:var(--text3)}
+.ci-prev{font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-unread{min-width:20px;height:20px;background:var(--coral);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:white;padding:0 5px;font-family:'Outfit',sans-serif}
+.chat-detail{flex:1;display:flex;flex-direction:column}
+.cd-header{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.cd-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;flex-shrink:0}
+.cd-info{flex:1}
+.cd-name{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:var(--text)}
+.cd-status{font-size:12px;color:var(--emerald);font-weight:500;margin-top:1px}
+.cd-actions{display:flex;gap:8px}
+.cd-action{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:all .15s}
+.cd-action:hover{border-color:var(--coral-mid);background:var(--coral-light)}
+.room-preview-bar{margin:12px 20px;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:12px}
+.rpb-img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.rpb-info{flex:1}
+.rpb-price{font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;color:var(--text)}
+.rpb-loc{font-size:11px;color:var(--text2);margin-top:1px}
+.rpb-btn{background:var(--coral);color:white;border:none;border-radius:10px;padding:8px 16px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s}
+.rpb-btn:hover{background:var(--coral-h)}
+.messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:10px}
+.messages::-webkit-scrollbar{width:4px}
+.messages::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.sysmsg{text-align:center;font-size:11px;color:var(--text3);padding:4px 0;font-style:italic}
+.msg{max-width:65%;display:flex;flex-direction:column;gap:3px}
+.msg.out{align-self:flex-end;align-items:flex-end}
+.msg.in{align-self:flex-start;align-items:flex-start}
+.mbub{padding:11px 15px;border-radius:18px;font-size:13px;line-height:1.55;animation:msgPop .22s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes msgPop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+.msg.out .mbub{background:var(--coral);color:white;border-bottom-right-radius:5px}
+.msg.in .mbub{background:var(--white);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.mtime{font-size:10px;color:var(--text3);padding:0 4px}
+.img-msg{width:220px;height:150px;border-radius:14px;border-bottom-left-radius:5px;object-fit:cover;display:block}
+.chat-input-row{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center;background:var(--white)}
+.chat-input{flex:1;background:var(--surface);border:1.5px solid var(--border);border-radius:24px;padding:11px 18px;font-size:13px;color:var(--text);font-family:'Inter',sans-serif;outline:none;transition:border-color .2s}
+.chat-input:focus{border-color:var(--coral);background:var(--white)}
+.chat-input::placeholder{color:var(--text3)}
+.send-btn{width:42px;height:42px;background:var(--coral);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:white;cursor:pointer;flex-shrink:0;box-shadow:0 3px 10px rgba(255,90,95,.3);transition:all .18s}
+.send-btn:hover{background:var(--coral-h);transform:scale(1.05)}
+
+/* ═══ POST PAGE ═══ */
+.post-page{max-width:640px;margin:0 auto;padding:32px 24px}
+.post-title{font-family:'Outfit',sans-serif;font-size:28px;font-weight:900;color:var(--text);margin-bottom:6px;letter-spacing:-0.3px}
+.post-sub{font-size:14px;color:var(--text2);margin-bottom:28px;line-height:1.5}
+.ptype-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.ptype-card{background:var(--white);border:2px solid var(--border);border-radius:16px;padding:20px;cursor:pointer;transition:all .2s;text-align:center}
+.ptype-card:hover{border-color:var(--coral-mid);background:#FFF8F8}
+.ptype-card.active{border-color:var(--coral);background:var(--coral-light);box-shadow:0 4px 16px rgba(255,90,95,.12)}
+.ptype-ico{font-size:32px;margin-bottom:10px}
+.ptype-lbl{font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
+.ptype-sub{font-size:12px;color:var(--text2)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-section{margin-bottom:18px}
+.form-section.full{grid-column:1/-1}
+.flabel{font-family:'Outfit',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--text2);margin-bottom:7px;display:block}
+.finput{width:100%;background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:11px 14px;font-size:13px;color:var(--text);font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.finput:focus{border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,90,95,.08)}
+.finput::placeholder{color:var(--text3)}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.photo-slot{background:var(--surface);border:2px dashed var(--border2);border-radius:12px;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:all .2s;font-size:11px;color:var(--text3)}
+.photo-slot:hover{border-color:var(--coral);background:var(--coral-light);color:var(--coral)}
+.photo-slot .ico{font-size:22px}
+.toggle-card{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 4px rgba(0,0,0,.04);margin-bottom:10px}
+.tc-info-lbl{font-size:14px;font-weight:500;color:var(--text);font-family:'Outfit',sans-serif}
+.tc-info-sub{font-size:11px;color:var(--text2);margin-top:2px}
+.tswitch{width:46px;height:26px;background:var(--surface2);border-radius:13px;position:relative;cursor:pointer;border:1.5px solid var(--border);transition:all .25s;flex-shrink:0}
+.tswitch.on{background:var(--coral);border-color:var(--coral)}
+.tknob{position:absolute;top:3px;left:3px;width:18px;height:18px;background:white;border-radius:50%;transition:transform .25s cubic-bezier(.34,1.56,.64,1);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.tswitch.on .tknob{transform:translateX(20px)}
+.pub-btn{width:100%;background:var(--coral);color:white;border:none;border-radius:14px;padding:16px;font-family:'Outfit',sans-serif;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 16px rgba(255,90,95,.3);transition:all .2s;margin-top:8px;letter-spacing:0.2px}
+.pub-btn:hover{background:var(--coral-h);transform:translateY(-1px);box-shadow:0 6px 22px rgba(255,90,95,.35)}
+
+/* ═══ PROFILE PAGE ═══ */
+.profile-page-layout{display:grid;grid-template-columns:320px 1fr;gap:24px;padding:32px;max-width:1100px}
+.prof-card{background:var(--white);border:1.5px solid var(--border);border-radius:20px;overflow:hidden;position:sticky;top:calc(var(--topbar) + 16px)}
+.prof-cover{height:100px;background:linear-gradient(135deg,#FFF0F0,#FFE4E4);position:relative;overflow:hidden}
+.prof-cover-dots{position:absolute;inset:0;opacity:.12;background-image:radial-gradient(var(--coral) 1.5px,transparent 1.5px);background-size:18px 18px}
+.prof-av-wrap{position:relative;display:inline-block;margin:-36px 0 0 24px}
+.prof-av{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--coral-light),var(--coral-mid));border:3px solid white;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:24px;font-weight:800;color:var(--coral)}
+.prof-verified{position:absolute;bottom:-1px;right:-1px;background:var(--emerald);border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;border:2.5px solid white}
+.prof-body{padding:12px 24px 24px}
+.prof-name{font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;color:var(--text);margin-bottom:2px;margin-top:6px}
+.prof-uni{font-size:13px;color:var(--text2);margin-bottom:12px}
+.prof-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.prof-badge{display:inline-flex;align-items:center;gap:4px;border-radius:24px;padding:4px 10px;font-family:'Outfit',sans-serif;font-size:10px;font-weight:700}
+.prof-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.pstat{background:var(--surface);border-radius:10px;padding:10px 8px;text-align:center}
+.pstat-n{font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;color:var(--text);display:block}
+.pstat-l{font-size:9px;color:var(--text2);display:block;margin-top:1px}
+.edit-profile-btn{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;transition:all .15s;margin-bottom:16px}
+.edit-profile-btn:hover{border-color:var(--coral-mid);color:var(--coral)}
+.prof-info-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.pi-ico{font-size:17px;color:var(--text3);width:22px;text-align:center}
+.pi-lbl{font-size:13px;color:var(--text);flex:1}
+.pi-val{font-size:12px;color:var(--text2)}
+.prof-main{flex:1}
+.pm-section{background:var(--white);border:1.5px solid var(--border);border-radius:16px;padding:20px 24px;margin-bottom:16px}
+.pm-title{font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--text3);margin-bottom:14px}
+.my-listing-row{display:flex;align-items:center;gap:14px;padding:12px;background:var(--surface);border-radius:12px;cursor:pointer;transition:background .15s}
+.my-listing-row:hover{background:var(--surface2)}
+.ml-img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.ml-price{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:var(--text)}
+.ml-loc{font-size:11px;color:var(--text2);margin:2px 0}
+.ml-status{display:inline-flex;align-items:center;gap:3px;border-radius:24px;padding:3px 9px;font-family:'Outfit',sans-serif;font-size:10px;font-weight:700}
+
+/* ═══ VIRTUAL TOUR MODAL ═══ */
+.vt-overlay{display:none;position:fixed;inset:0;background:rgba(28,25,23,.6);z-index:200;align-items:center;justify-content:center;padding:20px}
+.vt-overlay.open{display:flex;animation:fadeIn .2s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.vt-modal{background:var(--white);border-radius:20px;width:100%;max-width:480px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.2);animation:modalUp .3s cubic-bezier(.4,0,.2,1) both}
+@keyframes modalUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.vt-modal-title{font-family:'Outfit',sans-serif;font-size:22px;font-weight:800;color:var(--text);margin-bottom:4px}
+.vt-modal-sub{font-size:13px;color:var(--text2);margin-bottom:22px}
+.vt-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.vt-opt{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:18px 14px;text-align:center;cursor:pointer;transition:all .2s}
+.vt-opt:hover{border-color:var(--coral);background:var(--coral-light);transform:translateY(-2px)}
+.vt-opt-ico{font-size:30px;margin-bottom:8px}
+.vt-opt-lbl{font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}
+.vt-opt-sub{font-size:11px;color:var(--text2)}
+.vt-close{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:12px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;color:var(--text2);cursor:pointer;transition:all .15s}
+.vt-close:hover{background:var(--surface2)}
+
+/* ═══ TOAST ═══ */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--text);color:white;padding:12px 22px;border-radius:24px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);z-index:300;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.2);white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeSlide{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.page.active .rcard,.page.active .lcard{animation:fadeSlide .3s ease both}
+.page.active .rcard:nth-child(2){animation-delay:.05s}
+.page.active .rcard:nth-child(3){animation-delay:.1s}
+.page.active .rcard:nth-child(4){animation-delay:.15s}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1100px){.layout{grid-template-columns:1fr}.right-col{display:none}.profile-page-layout{grid-template-columns:1fr}}
+@media(max-width:768px){
+  :root{--sidebar:0px}
+  .sidebar{transform:translateX(-260px);transition:transform .3s}
+  .main{margin-left:0}
+  .rcard-inner{grid-template-columns:1fr;grid-template-rows:220px auto}
+  .chat-layout{grid-template-columns:1fr}
+  .chat-list-col{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SIDEBAR ══ -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">Room<em>Pass</em></div>
+    <div class="logo-sub">Student Housing · Bologna</div>
+  </div>
+  <div class="sidebar-uni">
+    <div class="uni-icon">🎓</div>
+    <div>
+      <div class="uni-name">Università di Bologna</div>
+      <div class="uni-sub">Erasmus verified network</div>
+    </div>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-section-label">Discover</div>
+    <div class="nav-item active" id="nav-feed" onclick="goPage('feed')">
+      <span class="nav-ico">🏠</span><span class="nav-label">Housing Feed</span>
+      <span class="nav-badge">6</span>
+    </div>
+    <div class="nav-item" id="nav-search" onclick="goPage('search')">
+      <span class="nav-ico">🔍</span><span class="nav-label">Search & Map</span>
+    </div>
+    <div class="nav-item" id="nav-post" onclick="goPage('post')">
+      <span class="nav-ico">✏️</span><span class="nav-label">Post a Room</span>
+    </div>
+    <div class="nav-section-label">Connect</div>
+    <div class="nav-item" id="nav-chat" onclick="goPage('chat')">
+      <span class="nav-ico">💬</span><span class="nav-label">Messages</span>
+      <span class="nav-badge">4</span>
+    </div>
+    <div class="nav-item" onclick="showToast('🔑 Handoff matches coming soon!')">
+      <span class="nav-ico">🔑</span><span class="nav-label">Handoff Matches</span>
+      <span class="nav-badge" style="background:var(--emerald)">2</span>
+    </div>
+    <div class="nav-section-label">Account</div>
+    <div class="nav-item" id="nav-profile" onclick="goPage('profile')">
+      <span class="nav-ico">👤</span><span class="nav-label">My Profile</span>
+    </div>
+    <div class="nav-item" onclick="showToast('⚙️ Settings coming soon')">
+      <span class="nav-ico">⚙️</span><span class="nav-label">Settings</span>
+    </div>
+  </div>
+  <div class="sidebar-profile">
+    <div class="profile-row" onclick="goPage('profile')">
+      <div class="profile-av">
+        YK
+        <div class="profile-check">✓</div>
+      </div>
+      <div>
+        <div class="profile-name">Yuki Kobayashi</div>
+        <div class="profile-status">● Verified Erasmus</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ MAIN ══ -->
+<main class="main">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-search">
+      <div class="ts-ico">🔍</div>
+      <input class="ts-input" placeholder="Search rooms, neighbourhoods, streets…" oninput="filterFeed(this.value)"/>
+    </div>
+    <div class="topbar-filters">
+      <div class="tf-pill active" onclick="feedTab(this)">✦ All</div>
+      <div class="tf-pill" onclick="feedTab(this)">🔑 Passing</div>
+      <div class="tf-pill" onclick="feedTab(this)">🔍 Looking</div>
+      <div class="tf-pill" onclick="feedTab(this)">🏢 Agency</div>
+      <div class="tf-pill" onclick="feedTab(this)">🎓 Dorms</div>
+    </div>
+    <div class="topbar-right">
+      <div class="tb-btn" onclick="showToast('🔔 3 new matches!')">🔔<div class="notif-pip"></div></div>
+      <div class="tb-btn" onclick="goPage('profile')">👤</div>
+    </div>
+  </div>
+
+  <!-- ══ FEED PAGE ══ -->
+  <div class="page active" id="page-feed">
+    <div class="layout">
+      <div class="feed-col">
+
+        <!-- HERO -->
+        <div class="hero-banner">
+          <div class="hero-content">
+            <div class="hero-eyebrow">✓ Erasmus verified · Bologna University</div>
+            <div class="hero-title">Your <em>Bologna room</em>,<br>found by students, for students.</div>
+            <div class="hero-desc">The only housing platform where outgoing Erasmus students pass their rooms directly to incoming ones. Fast, trusted, community-verified.</div>
+            <div class="hero-actions">
+              <button class="btn-primary" onclick="goPage('post')">🔑 Pass or find a room</button>
+              <button class="btn-secondary" onclick="goPage('search')">🗺 Browse the map</button>
+            </div>
+            <div class="hero-stats">
+              <div class="hstat"><span class="hstat-n">147</span><span class="hstat-l">Active listings</span></div>
+              <div class="hstat"><span class="hstat-n">89</span><span class="hstat-l">Handoff matches</span></div>
+              <div class="hstat"><span class="hstat-n">12</span><span class="hstat-l">Countries represented</span></div>
+              <div class="hstat"><span class="hstat-n" style="color:var(--emerald)">100%</span><span class="hstat-l">Verified students</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HANDOFF MATCH -->
+        <div class="handoff-match" onclick="showToast('🔑 Connecting Miguel & Yuki — perfect match!')">
+          <div class="hm-label">✦ Perfect handoff match · 2 students, 1 room, 0 gap</div>
+          <div class="hm-row">
+            <div class="hm-user">
+              <div class="hm-av" style="background:#ECFDF5;color:#059669;border-color:#A7F3D0">MG</div>
+              <div class="hm-info">
+                <div class="hm-name">Miguel García <span class="hm-badge">Leaving Jan 15</span></div>
+                <div class="hm-sub">🇪🇸 Spain → Going home after Erasmus · Via Zamboni, €420/mo</div>
+              </div>
+            </div>
+            <div class="hm-arrow">→</div>
+            <div class="hm-user">
+              <div class="hm-av" style="background:#EFF6FF;color:#2563EB;border-color:#BFDBFE">YK</div>
+              <div class="hm-info">
+                <div class="hm-name">Yuki Kobayashi <span class="hm-badge" style="background:var(--blue-light);color:var(--blue);border-color:#BFDBFE">Arriving Feb 1</span></div>
+                <div class="hm-sub">🇯🇵 Japan → Starting Erasmus at DAMS · Budget €400–500/mo</div>
+              </div>
+            </div>
+            <button class="hm-btn">Connect them →</button>
+          </div>
+        </div>
+
+        <!-- FEED SECTION HEADER -->
+        <div class="feed-section-hdr">
+          <div class="fsh-title">Latest rooms <span style="color:var(--text3);font-weight:400;font-size:13px" id="feed-count">(6 listings)</span></div>
+          <div class="fsh-sort">Sort: Newest ↓</div>
+        </div>
+
+        <!-- CARD 1: Student passing -->
+        <div class="rcard">
+          <div class="rcard-inner">
+            <div class="rcard-media" id="media-1" ontouchstart="touchStart(event,'m1')" ontouchend="touchEnd(event,'m1')">
+              <img class="car-img" id="ci-1" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=85&auto=format&fit=crop" alt="Room"/>
+              <div class="media-nav">
+                <button class="mnav-btn" onclick="slideCard(1,-1)">‹</button>
+                <button class="mnav-btn" onclick="slideCard(1,1)">›</button>
+              </div>
+              <div class="media-pills">
+                <div class="live-pill" onclick="showToast('🔴 Joining Miguel\'s live tour…')"><div class="live-dot"></div>LIVE NOW</div>
+                <div class="vt-pill" onclick="openVT()">🥽 Virtual Tour</div>
+              </div>
+              <div class="pass-tag">🔑 Passing this room</div>
+              <div class="media-dots" id="md-1">
+                <div class="mdot active"></div><div class="mdot"></div><div class="mdot"></div>
+              </div>
+            </div>
+            <div class="rcard-body">
+              <div class="rcard-top">
+                <div class="poster-row">
+                  <div class="poster-av coral-ring" style="background:#ECFDF5;color:#059669">MG</div>
+                  <div>
+                    <div class="poster-name">Miguel García <span class="vbadge vb-student">✓ Unibo Student</span></div>
+                    <div class="poster-time">Centro storico · 2 min ago</div>
+                  </div>
+                </div>
+                <div class="card-actions-top">
+                  <div class="icon-action" onclick="showToast('🔗 Link copied!')">📤</div>
+                  <div class="icon-action" onclick="showToast('⚑ Reported')">···</div>
+                </div>
+              </div>
+              <div class="price-title-row">
+                <div class="room-price">€420 <span>/ month · bills incl.</span></div>
+                <div class="room-title">Sunny private room in shared flat · Via Zamboni</div>
+              </div>
+              <div class="room-loc">📍 Centro storico, Bologna · 6 min walk to Unibo · Top floor, south-facing</div>
+              <div class="dates-row">
+                <div class="dchip"><div class="dchip-l">Available from</div><div class="dchip-v">15 Jan 2025</div></div>
+                <div class="dchip"><div class="dchip-l">Until</div><div class="dchip-v">30 Jun 2025</div></div>
+                <div class="dchip"><div class="dchip-l">Min stay</div><div class="dchip-v">4 months</div></div>
+              </div>
+              <div class="tags-row">
+                <span class="tag">🛏 Private room</span>
+                <span class="tag">📶 Wi-Fi incl.</span>
+                <span class="tag">🚲 Bike storage</span>
+                <span class="tag">♨️ Heating incl.</span>
+                <span class="tag tag-pass">🔑 Direct handoff</span>
+                <span class="tag tag-walk">🚶 6 min to Unibo</span>
+              </div>
+              <div class="card-footer">
+                <button class="action-btn" id="lb-1" onclick="like('lb-1','lc-1')"><span class="ico">🤍</span><span id="lc-1">47</span></button>
+                <button class="action-btn" onclick="goPage('chat')"><span class="ico">💬</span>12</button>
+                <button class="action-btn" onclick="showToast('📤 Link copied!')"><span class="ico">📤</span></button>
+                <div class="spacer"></div>
+                <button class="msg-btn" onclick="goPage('chat')">Message Miguel →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOOKING CARD -->
+        <div class="lcard">
+          <div class="lcard-inner">
+            <div class="lcard-top">
+              <div class="lcard-av" style="background:#EFF6FF;color:#2563EB">YK</div>
+              <div>
+                <div style="font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:var(--text)">Yuki Kobayashi <span class="vbadge vb-student">✓ Unibo Student</span></div>
+                <div style="font-size:12px;color:var(--text2);margin-top:2px">Looking for a room · 🇯🇵 Japan → Bologna for Erasmus</div>
+              </div>
+              <div class="looking-tag">🔍 LOOKING</div>
+            </div>
+            <div class="lcard-text">Ciao everyone! 👋 I'm arriving in Bologna on February 1st for my Erasmus semester at the DAMS faculty. I'm looking for a private room in centro storico or nearby. Budget €400–500/mo, ideally with bills included. I'm quiet, clean, love cooking Italian food 🍝 and would love to take over the room from a student who's leaving — even better if there's overlap for a proper handoff!</div>
+            <div class="lcard-needs">
+              <span class="need-pill">📅 Feb 1 – Jun 30</span>
+              <span class="need-pill">💶 €400–500/mo</span>
+              <span class="need-pill">📍 Centro storico</span>
+              <span class="need-pill">🛏 Private room</span>
+              <span class="need-pill">📶 Wi-Fi must</span>
+            </div>
+            <div class="lcard-footer">
+              <button class="action-btn" id="lb-2" onclick="like('lb-2','lc-2')"><span class="ico">🤍</span><span id="lc-2">23</span></button>
+              <button class="action-btn" onclick="goPage('chat')"><span class="ico">💬</span>5</button>
+              <div class="spacer"></div>
+              <button class="have-btn" onclick="showToast('🔑 Room match sent to Yuki!')">I have a room for you! →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: Agency -->
+        <div class="rcard">
+          <div class="rcard-inner">
+            <div class="rcard-media">
+              <img class="car-img" id="ci-2" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=85&auto=format&fit=crop" alt="Studio"/>
+              <div class="media-nav">
+                <button class="mnav-btn" onclick="slideCard(2,-1)">‹</button>
+                <button class="mnav-btn" onclick="slideCard(2,1)">›</button>
+              </div>
+              <div class="media-pills">
+                <div class="vt-pill" onclick="openVT()">🥽 Virtual Tour</div>
+              </div>
+              <div class="media-dots" id="md-2">
+                <div class="mdot active"></div><div class="mdot"></div>
+              </div>
+            </div>
+            <div class="rcard-body">
+              <div class="rcard-top">
+                <div class="poster-row">
+                  <div class="poster-av" style="background:#FFF7ED;color:#EA580C">BC</div>
+                  <div>
+                    <div class="poster-name">BolognaCase Agency <span class="vbadge vb-agency">🏢 Verified Agency</span></div>
+                    <div class="poster-time">Saragozza · 1 hour ago</div>
+                  </div>
+                </div>
+              </div>
+              <div class="price-title-row">
+                <div class="room-price">€580 <span>/ month</span></div>
+                <div class="room-title">Modern studio apartment near Piazza Maggiore</div>
+              </div>
+              <div class="room-loc">📍 Saragozza, Bologna · 10 min walk to Unibo · 2nd floor, elevator</div>
+              <div class="dates-row">
+                <div class="dchip"><div class="dchip-l">Available</div><div class="dchip-v">Now</div></div>
+                <div class="dchip"><div class="dchip-l">Min stay</div><div class="dchip-v">4 months</div></div>
+              </div>
+              <div class="tags-row">
+                <span class="tag">🏠 Full studio</span>
+                <span class="tag">🪑 Fully furnished</span>
+                <span class="tag">📃 Contract ready</span>
+                <span class="tag">🍳 Full kitchen</span>
+              </div>
+              <div class="card-footer">
+                <button class="action-btn" id="lb-3" onclick="like('lb-3','lc-3')"><span class="ico">🤍</span><span id="lc-3">31</span></button>
+                <button class="action-btn" onclick="goPage('chat')"><span class="ico">💬</span>8</button>
+                <div class="spacer"></div>
+                <button class="msg-btn" onclick="goPage('chat')">Enquire now →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: Dorm -->
+        <div class="rcard">
+          <div class="rcard-inner">
+            <div class="rcard-media">
+              <img class="car-img" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=85&auto=format&fit=crop" alt="Dorm"/>
+              <div class="media-nav">
+                <button class="mnav-btn">‹</button>
+                <button class="mnav-btn">›</button>
+              </div>
+              <div class="media-pills">
+                <div class="vt-pill" onclick="openVT()">🥽 Virtual Tour</div>
+              </div>
+              <div class="media-dots">
+                <div class="mdot active"></div>
+              </div>
+            </div>
+            <div class="rcard-body">
+              <div class="rcard-top">
+                <div class="poster-row">
+                  <div class="poster-av" style="background:#FFFBEB;color:#D97706">ESU</div>
+                  <div>
+                    <div class="poster-name">ESU Bologna <span class="vbadge vb-dorm">🎓 University Dorm</span></div>
+                    <div class="poster-time">Official listing · 3 hours ago</div>
+                  </div>
+                </div>
+              </div>
+              <div class="price-title-row">
+                <div class="room-price">€310 <span>/ month · Erasmus subsidised rate</span></div>
+                <div class="room-title">ESU Residenza — shared double room · Via Filippo Re</div>
+              </div>
+              <div class="room-loc">📍 Via Filippo Re · Campus area · Direct bus to Piazza Maggiore</div>
+              <div class="dates-row">
+                <div class="dchip"><div class="dchip-l">Semester</div><div class="dchip-v">Feb – Jul 2025</div></div>
+                <div class="dchip"><div class="dchip-l">Apply by</div><div class="dchip-v">Dec 15</div></div>
+              </div>
+              <div class="tags-row">
+                <span class="tag">🎓 Erasmus only</span>
+                <span class="tag">🍽 Canteen nearby</span>
+                <span class="tag tag-walk">🟢 Subsidised</span>
+              </div>
+              <div class="card-footer">
+                <button class="action-btn" id="lb-4" onclick="like('lb-4','lc-4')"><span class="ico">🤍</span><span id="lc-4">89</span></button>
+                <button class="action-btn" onclick="goPage('chat')"><span class="ico">💬</span>24</button>
+                <div class="spacer"></div>
+                <button class="msg-btn emerald" onclick="showToast('🎓 Opening ESU application…')">Apply now →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /feed-col -->
+
+      <!-- RIGHT SIDEBAR -->
+      <div class="right-col">
+        <div class="rs-section">
+          <div class="rs-title">🔑 Handoff matches</div>
+          <div class="rs-match-card" onclick="showToast('🔑 Connecting Miguel & Yuki!')">
+            <div class="rs-match-label">✦ Dates align perfectly</div>
+            <div class="rs-match-row">
+              <div><div class="rs-av" style="background:#ECFDF5;color:#059669">MG</div></div>
+              <div style="flex:1;padding-left:8px"><div class="rs-name">Miguel G.</div><div class="rs-sub">Leaving Jan 15 🇪🇸</div></div>
+              <div class="rs-arrow">→</div>
+              <div style="flex:1;padding-left:8px"><div class="rs-name">Yuki K.</div><div class="rs-sub">Arriving Feb 1 🇯🇵</div></div>
+              <div><div class="rs-av" style="background:#EFF6FF;color:#2563EB">YK</div></div>
+            </div>
+            <button class="rs-connect-btn" onclick="event.stopPropagation();showToast('🔑 Match confirmed!')">Connect →</button>
+          </div>
+          <div class="rs-match-card" onclick="showToast('🔑 Checking match…')">
+            <div class="rs-match-label">✦ 3 day gap — can negotiate</div>
+            <div class="rs-match-row">
+              <div><div class="rs-av" style="background:#FFF7ED;color:#EA580C">SB</div></div>
+              <div style="flex:1;padding-left:8px"><div class="rs-name">Sara B.</div><div class="rs-sub">Leaving Jan 28 🇫🇷</div></div>
+              <div class="rs-arrow">→</div>
+              <div style="flex:1;padding-left:8px"><div class="rs-name">Carlos M.</div><div class="rs-sub">Arriving Feb 1 🇧🇷</div></div>
+              <div><div class="rs-av" style="background:var(--emerald-light);color:var(--emerald)">CM</div></div>
+            </div>
+            <button class="rs-connect-btn" onclick="event.stopPropagation();showToast('🔑 Match sent!')">Connect →</button>
+          </div>
+        </div>
+
+        <div class="rs-section">
+          <div class="rs-title">📍 Nearby rooms</div>
+          <div class="rs-map" onclick="showToast('🗺 Opening full map…')">
+            <div class="rs-map-bg"></div>
+            <div class="rs-map-grid"></div>
+            <div class="rs-map-lbl">Bologna Map</div>
+            <div class="map-pin" style="top:30%;left:40%" onclick="event.stopPropagation();showToast('📍 Via Zamboni — €420/mo')">📍</div>
+            <div class="map-pin" style="top:55%;left:30%" onclick="event.stopPropagation();showToast('📍 Via Saragozza — €360/mo')">📍</div>
+            <div class="map-pin" style="top:42%;left:62%" onclick="event.stopPropagation();showToast('📍 Via Castiglione — €390/mo')">📍</div>
+            <div class="map-pin" style="top:25%;left:55%" onclick="event.stopPropagation();showToast('📍 Via Irnerio — €430/mo')">📍</div>
+          </div>
+          <div class="rs-card" onclick="goPage('feed')">
+            <img class="rs-card-img" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&q=80&auto=format&fit=crop" alt="Room"/>
+            <div class="rs-card-price">€390 <span style="font-size:11px;font-weight:400;color:var(--text2)">/mo</span></div>
+            <div class="rs-card-title">Cosy room · Via Castiglione · Santo Stefano</div>
+            <div class="rs-card-meta"><span class="vbadge vb-student">✓ Student</span><span style="font-size:11px;color:var(--text3)">12 min walk</span></div>
+          </div>
+          <div class="rs-card" onclick="goPage('feed')">
+            <img class="rs-card-img" src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=400&q=80&auto=format&fit=crop" alt="Flat"/>
+            <div class="rs-card-price">€430 <span style="font-size:11px;font-weight:400;color:var(--text2)">/mo</span></div>
+            <div class="rs-card-title">En-suite room · Via Irnerio · Centro storico</div>
+            <div class="rs-card-meta"><span class="vbadge vb-student" style="background:var(--coral-light);color:var(--coral);border-color:var(--coral-mid)">🔑 Passing</span><span style="font-size:11px;color:var(--text3)">5 min walk</span></div>
+          </div>
+        </div>
+
+        <div class="post-cta" onclick="goPage('post')">
+          <div class="post-cta-title">🔑 Leaving Bologna?</div>
+          <div class="post-cta-sub">Pass your room to an incoming Erasmus student. Takes 2 minutes, helps someone enormously.</div>
+          <button class="post-cta-btn">Post my room →</button>
+        </div>
+      </div>
+
+    </div><!-- /layout -->
+  </div>
+
+  <!-- ══ SEARCH PAGE ══ -->
+  <div class="page" id="page-search">
+    <div style="padding:32px">
+      <div style="font-family:'Outfit',sans-serif;font-size:28px;font-weight:900;color:var(--text);margin-bottom:6px;letter-spacing:-0.3px">Search & Map</div>
+      <div style="font-size:14px;color:var(--text2);margin-bottom:24px">Browse all Bologna rooms by neighbourhood, price and type.</div>
+      <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+        <div class="tf-pill active" onclick="togglePill(this)">All</div>
+        <div class="tf-pill" onclick="togglePill(this)">🔑 Passing</div>
+        <div class="tf-pill" onclick="togglePill(this)">Centro storico</div>
+        <div class="tf-pill" onclick="togglePill(this)">Santo Stefano</div>
+        <div class="tf-pill" onclick="togglePill(this)">Saragozza</div>
+        <div class="tf-pill" onclick="togglePill(this)">Under €400</div>
+        <div class="tf-pill" onclick="togglePill(this)">Bills included</div>
+        <div class="tf-pill" onclick="togglePill(this)">Live tour</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+        <div>
+          <div style="background:var(--white);border:1.5px solid var(--border);border-radius:16px;height:360px;position:relative;overflow:hidden;cursor:pointer" onclick="showToast('🗺 Full interactive map coming soon!')">
+            <div style="position:absolute;inset:0;background:linear-gradient(135deg,#F5F2EE,#EDE9E4)"></div>
+            <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(150,140,130,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(150,140,130,.12) 1px,transparent 1px);background-size:28px 28px"></div>
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:1">
+              <div style="font-size:48px;margin-bottom:8px">🗺</div>
+              <div style="font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;color:var(--text2)">Bologna Map View</div>
+              <div style="font-size:12px;color:var(--text3);margin-top:3px">Click pins to view rooms</div>
+            </div>
+            <div class="map-pin" style="top:28%;left:42%;position:absolute" onclick="event.stopPropagation();showToast('📍 Via Zamboni — €420/mo 🔑 Passing')">📍</div>
+            <div class="map-pin" style="top:52%;left:32%;position:absolute" onclick="event.stopPropagation();showToast('📍 Via Saragozza — €360/mo')">📍</div>
+            <div class="map-pin" style="top:40%;left:64%;position:absolute" onclick="event.stopPropagation();showToast('📍 Via Castiglione — €390/mo')">📍</div>
+            <div class="map-pin" style="top:22%;left:58%;position:absolute" onclick="event.stopPropagation();showToast('📍 Via Irnerio — €430/mo 🔑 Passing')">📍</div>
+            <div class="map-pin" style="top:65%;left:52%;position:absolute" onclick="event.stopPropagation();showToast('📍 Via Ferrarese — €520/mo')">📍</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;color:var(--text3)">6 rooms found</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="rs-card" onclick="goPage('feed')" style="display:flex;gap:12px;align-items:center">
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=160&q=80&auto=format&fit=crop" style="width:64px;height:64px;border-radius:10px;object-fit:cover;flex-shrink:0" alt="Room"/>
+              <div><div class="rs-card-price">€420/mo</div><div class="rs-card-title">Private room · Via Zamboni</div><div style="display:flex;gap:5px"><span class="vbadge vb-student">✓ Student</span><span class="vbadge" style="background:var(--coral-light);color:var(--coral);border:1px solid var(--coral-mid)">🔑 Passing</span></div></div>
+            </div>
+            <div class="rs-card" onclick="goPage('feed')" style="display:flex;gap:12px;align-items:center">
+              <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=160&q=80&auto=format&fit=crop" style="width:64px;height:64px;border-radius:10px;object-fit:cover;flex-shrink:0" alt="Room"/>
+              <div><div class="rs-card-price">€390/mo</div><div class="rs-card-title">Cosy room · Via Castiglione</div><div><span class="vbadge vb-student">✓ Student</span></div></div>
+            </div>
+            <div class="rs-card" onclick="goPage('feed')" style="display:flex;gap:12px;align-items:center">
+              <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=160&q=80&auto=format&fit=crop" style="width:64px;height:64px;border-radius:10px;object-fit:cover;flex-shrink:0" alt="Studio"/>
+              <div><div class="rs-card-price">€580/mo</div><div class="rs-card-title">Studio · Piazza Maggiore area</div><div><span class="vbadge vb-agency">🏢 Agency</span></div></div>
+            </div>
+            <div class="rs-card" onclick="goPage('feed')" style="display:flex;gap:12px;align-items:center">
+              <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=160&q=80&auto=format&fit=crop" style="width:64px;height:64px;border-radius:10px;object-fit:cover;flex-shrink:0" alt="Room"/>
+              <div><div class="rs-card-price">€430/mo</div><div class="rs-card-title">En-suite room · Via Irnerio</div><div style="display:flex;gap:5px"><span class="vbadge vb-student">✓ Student</span><span class="vbadge" style="background:var(--coral-light);color:var(--coral);border:1px solid var(--coral-mid)">🔑 Passing</span></div></div>
+            </div>
+            <div class="rs-card" onclick="goPage('feed')" style="display:flex;gap:12px;align-items:center">
+              <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=160&q=80&auto=format&fit=crop" style="width:64px;height:64px;border-radius:10px;object-fit:cover;flex-shrink:0" alt="Flat"/>
+              <div><div class="rs-card-price">€360/mo</div><div class="rs-card-title">Shared flat · Via Saragozza</div><div><span class="vbadge vb-student">✓ Student</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ POST PAGE ══ -->
+  <div class="page" id="page-post">
+    <div class="post-page">
+      <div class="post-title">Post a room</div>
+      <div class="post-sub">Leaving Bologna or just arrived? Let the Erasmus community know.</div>
+      <div class="ptype-grid">
+        <div class="ptype-card active" id="pt-pass" onclick="swPT('pass')">
+          <div class="ptype-ico">🔑</div>
+          <div class="ptype-lbl">Pass my room</div>
+          <div class="ptype-sub">I'm leaving Bologna after my Erasmus period</div>
+        </div>
+        <div class="ptype-card" id="pt-find" onclick="swPT('find')">
+          <div class="ptype-ico">🔍</div>
+          <div class="ptype-lbl">Looking for a room</div>
+          <div class="ptype-sub">I'm arriving in Bologna for Erasmus</div>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-section full"><label class="flabel">Title</label><input class="finput" placeholder="e.g. Sunny private room in Via Zamboni, Centro storico…"/></div>
+        <div class="form-section"><label class="flabel">Monthly rent (€)</label><input class="finput" type="number" placeholder="420"/></div>
+        <div class="form-section"><label class="flabel">Room type</label><select class="finput" style="cursor:pointer"><option>Private room</option><option>Studio apartment</option><option>Shared flat</option><option>En-suite room</option></select></div>
+        <div class="form-section"><label class="flabel">Neighbourhood</label><select class="finput" style="cursor:pointer"><option>Centro storico</option><option>Santo Stefano</option><option>Saragozza</option><option>Navile</option><option>San Vitale</option><option>Bolognina</option></select></div>
+        <div class="form-section"><label class="flabel">Street / address</label><input class="finput" placeholder="Via Zamboni…"/></div>
+        <div class="form-section"><label class="flabel">Available from</label><input class="finput" type="date"/></div>
+        <div class="form-section"><label class="flabel">Available until</label><input class="finput" type="date"/></div>
+        <div class="form-section full"><label class="flabel">Description</label><textarea class="finput" rows="4" placeholder="Describe the room — size, what's included, housemates, house rules, anything relevant for an incoming Erasmus student…" style="resize:vertical"></textarea></div>
+      </div>
+      <div class="form-section" style="margin-bottom:20px">
+        <label class="flabel">Photos (up to 6)</label>
+        <div class="photo-grid">
+          <div class="photo-slot" onclick="showToast('📸 Opening camera…')"><span class="ico">📸</span>Add photo</div>
+          <div class="photo-slot" onclick="showToast('📸 Opening camera…')"><span class="ico">＋</span>Add photo</div>
+          <div class="photo-slot" onclick="showToast('📸 Opening camera…')"><span class="ico">＋</span>Add photo</div>
+        </div>
+      </div>
+      <div class="form-section" style="margin-bottom:20px">
+        <label class="flabel">Tour options</label>
+        <div class="toggle-card"><div><div class="tc-info-lbl">🔴 Schedule a live tour</div><div class="tc-info-sub">Host a real-time video walkthrough for interested students</div></div><div class="tswitch" id="sw1" onclick="toggleSW('sw1')"><div class="tknob"></div></div></div>
+        <div class="toggle-card"><div><div class="tc-info-lbl">🥽 Enable virtual tour</div><div class="tc-info-sub">Upload 360° photos for a self-guided virtual walkthrough</div></div><div class="tswitch" id="sw2" onclick="toggleSW('sw2')"><div class="tknob"></div></div></div>
+        <div class="toggle-card"><div><div class="tc-info-lbl">🔑 Allow direct handoff</div><div class="tc-info-sub">Let RoomPass match you directly with an incoming student</div></div><div class="tswitch on" id="sw3" onclick="toggleSW('sw3')"><div class="tknob"></div></div></div>
+      </div>
+      <button class="pub-btn" onclick="showToast('🔑 Your room is live! Erasmus students can see it now.')">Publish to RoomPass →</button>
+    </div>
+  </div>
+
+  <!-- ══ CHAT PAGE ══ -->
+  <div class="page" id="page-chat">
+    <div class="chat-layout">
+      <div class="chat-list-col">
+        <div class="chat-list-hdr">
+          <div class="chat-list-title">Messages</div>
+          <input class="chat-search" placeholder="Search conversations…"/>
+        </div>
+        <div class="chat-items">
+          <div class="chat-section-lbl">Active handoffs</div>
+          <div class="chat-item active" onclick="switchChat(this,'Miguel García','🇪🇸 Online now — leaving Jan 15','ECFDF5','059669','MG')">
+            <div class="chat-av" style="background:#ECFDF5;color:#059669"><div class="online-dot"></div>MG</div>
+            <div class="ci-info">
+              <div class="ci-row"><div class="ci-name">Miguel García <span class="vbadge vb-student" style="font-size:8px">✓</span></div><div class="ci-time">now</div></div>
+              <div class="ci-prev">Yes the room is free Jan 15! Want to do a live tour? 🏠</div>
+            </div>
+            <div class="ci-unread">3</div>
+          </div>
+          <div class="chat-item" onclick="switchChat(this,'Yuki Kobayashi','🇯🇵 Online — arriving Feb 1','EFF6FF','2563EB','YK')">
+            <div class="chat-av" style="background:#EFF6FF;color:#2563EB"><div class="online-dot"></div>YK</div>
+            <div class="ci-info">
+              <div class="ci-row"><div class="ci-name">Yuki Kobayashi</div><div class="ci-time">5m</div></div>
+              <div class="ci-prev">Perfect! Feb 1 arrival, your Jan 15 works great 🙏</div>
+            </div>
+            <div class="ci-unread">1</div>
+          </div>
+          <div class="chat-section-lbl">Other messages</div>
+          <div class="chat-item" onclick="switchChat(this,'BolognaCase Agency','🏢 Verified Agency','FFF7ED','EA580C','BC')">
+            <div class="chat-av" style="background:#FFF7ED;color:#EA580C">BC</div>
+            <div class="ci-info">
+              <div class="ci-row"><div class="ci-name">BolognaCase <span class="vbadge vb-agency" style="font-size:8px">🏢</span></div><div class="ci-time">1h</div></div>
+              <div class="ci-prev">3 new studios available from February</div>
+            </div>
+          </div>
+          <div class="chat-item" onclick="switchChat(this,'ESU Bologna','🎓 University Dorms','FFFBEB','D97706','ESU')">
+            <div class="chat-av" style="background:#FFFBEB;color:#D97706">ESU</div>
+            <div class="ci-info">
+              <div class="ci-row"><div class="ci-name">ESU Bologna <span class="vbadge vb-dorm" style="font-size:8px">🎓</span></div><div class="ci-time">3h</div></div>
+              <div class="ci-prev">Your Erasmus dorm application is under review</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-detail">
+        <div class="cd-header">
+          <div class="cd-av" id="cd-av" style="background:#ECFDF5;color:#059669">MG</div>
+          <div class="cd-info">
+            <div class="cd-name" id="cd-name">Miguel García</div>
+            <div class="cd-status" id="cd-status">🇪🇸 Online now — leaving Jan 15</div>
+          </div>
+          <div class="cd-actions">
+            <div class="cd-action" onclick="showToast('📞 Calling…')">📞</div>
+            <div class="cd-action" onclick="showToast('🔴 Starting live tour…')">🔴</div>
+            <div class="cd-action" onclick="openVT()">🥽</div>
+          </div>
+        </div>
+        <div class="room-preview-bar">
+          <img class="rpb-img" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=200&q=80&auto=format&fit=crop" alt="Room"/>
+          <div class="rpb-info">
+            <div class="rpb-price">Via Zamboni · €420/mo · Private room</div>
+            <div class="rpb-loc">📍 Centro storico · Available Jan 15 · Bills included</div>
+          </div>
+          <button class="rpb-btn" onclick="showToast('🔑 Booking request sent!')">Book this room</button>
+        </div>
+        <div class="messages" id="MSGS">
+          <div class="sysmsg">RoomPass verified conversation — private & secure</div>
+          <div class="msg in"><div class="mbub">Ciao! I saw you're leaving Via Zamboni in January — is the room still available? I arrive Feb 1st 🙏</div><div class="mtime">10:23</div></div>
+          <div class="msg out"><div class="mbub">Hey! Yes it's free from Jan 15 😊 We could arrange the handover with the landlord — he's great with Erasmus students</div><div class="mtime">10:25</div></div>
+          <div class="msg in"><div class="mbub">That's perfect timing! Would there be any overlap for a proper handoff?</div><div class="mtime">10:26</div></div>
+          <div class="msg out"><div class="mbub">We could overlap by a day or two if needed — the landlord has done Erasmus handoffs before 🏠</div><div class="mtime">10:27</div></div>
+          <div class="msg in"><img class="img-msg" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&q=80&auto=format&fit=crop" alt="Room photo"/><div class="mtime">10:28</div></div>
+          <div class="msg out"><div class="mbub">That's the bedroom! South-facing, very bright in mornings 🪟 Bills included, Wi-Fi great for video calls</div><div class="mtime">10:28</div></div>
+          <div class="msg in"><div class="mbub">Oh it looks perfect! Can we do a virtual tour? I want to show my parents too 🥹</div><div class="mtime">10:30</div></div>
+          <div class="msg out"><div class="mbub">Sure! I just enabled the 360° virtual tour on my listing — you can explore anytime 🥽 Or I can go live tonight at 8pm Bologna time 🔴</div><div class="mtime">10:31</div></div>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="CI" placeholder="Message Miguel…" onkeydown="if(event.key==='Enter')sendMsg()"/>
+          <button class="send-btn" onclick="sendMsg()">↑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PROFILE PAGE ══ -->
+  <div class="page" id="page-profile">
+    <div class="profile-page-layout">
+      <div>
+        <div class="prof-card">
+          <div class="prof-cover"><div class="prof-cover-dots"></div></div>
+          <div class="prof-av-wrap">
+            <div class="prof-av">YK</div>
+            <div class="prof-verified">✓</div>
+          </div>
+          <div class="prof-body">
+            <div class="prof-name">Yuki Kobayashi</div>
+            <div class="prof-uni">Università di Bologna · DAMS Faculty 🎓</div>
+            <div class="prof-badges">
+              <div class="prof-badge vb-student">✓ Verified Erasmus Student</div>
+              <div class="prof-badge vb-owner">🇯🇵 Osaka University</div>
+              <div class="prof-badge" style="background:var(--coral-light);color:var(--coral);border:1px solid var(--coral-mid)">🔍 Looking for room</div>
+            </div>
+            <div class="prof-stats">
+              <div class="pstat"><span class="pstat-n">1</span><span class="pstat-l">Post</span></div>
+              <div class="pstat"><span class="pstat-n">3</span><span class="pstat-l">Matches</span></div>
+              <div class="pstat"><span class="pstat-n">47</span><span class="pstat-l">Likes</span></div>
+              <div class="pstat"><span class="pstat-n" style="color:var(--emerald)">✓</span><span class="pstat-l">Verified</span></div>
+            </div>
+            <button class="edit-profile-btn" onclick="showToast('✏️ Edit profile coming soon')">Edit profile</button>
+            <div class="prof-info-row"><div class="pi-ico">🎓</div><div class="pi-lbl">Erasmus period</div><div class="pi-val">Feb – Jul 2025</div></div>
+            <div class="prof-info-row"><div class="pi-ico">📍</div><div class="pi-lbl">Looking in</div><div class="pi-val">Centro storico</div></div>
+            <div class="prof-info-row"><div class="pi-ico">💶</div><div class="pi-lbl">Budget</div><div class="pi-val">€400–500/mo</div></div>
+            <div class="prof-info-row"><div class="pi-ico">🌍</div><div class="pi-lbl">Home university</div><div class="pi-val">Osaka Univ. 🇯🇵</div></div>
+            <div class="prof-info-row"><div class="pi-ico">📧</div><div class="pi-lbl">Unibo email</div><div class="pi-val" style="color:var(--emerald)">✓ Verified</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="prof-main">
+        <div class="pm-section">
+          <div class="pm-title">My posts</div>
+          <div class="my-listing-row">
+            <div style="width:56px;height:56px;border-radius:10px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🔍</div>
+            <div style="flex:1">
+              <div class="ml-price">Looking for a room · €400–500/mo</div>
+              <div class="ml-loc">📍 Centro storico · Feb 1 – Jun 30, 2025</div>
+              <div class="ml-status" style="background:var(--blue-light);color:var(--blue)">● Active · 3 matches</div>
+            </div>
+            <button class="msg-btn" style="font-size:12px;padding:7px 14px" onclick="showToast('✏️ Editing post…')">Edit post</button>
+          </div>
+        </div>
+        <div class="pm-section">
+          <div class="pm-title">Saved rooms</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="rs-card" onclick="goPage('feed')">
+              <img class="rs-card-img" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&q=80&auto=format&fit=crop" alt="Room"/>
+              <div class="rs-card-price">€420/mo</div>
+              <div class="rs-card-title">Private room · Via Zamboni</div>
+              <div class="rs-card-meta"><span class="vbadge" style="background:var(--coral-light);color:var(--coral);border:1px solid var(--coral-mid)">🔑 Passing</span></div>
+            </div>
+            <div class="rs-card" onclick="goPage('feed')">
+              <img class="rs-card-img" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&q=80&auto=format&fit=crop" alt="Dorm"/>
+              <div class="rs-card-price">€310/mo</div>
+              <div class="rs-card-title">ESU Dorm — Erasmus rate</div>
+              <div class="rs-card-meta"><span class="vbadge vb-dorm">🎓 Dorm</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pm-section">
+          <div class="pm-title">Verification status</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--emerald-light);border:1px solid var(--emerald-mid);border-radius:12px">
+              <span style="font-size:20px">✓</span>
+              <div><div style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;color:var(--emerald)">Unibo email verified</div><div style="font-size:11px;color:#065F46;margin-top:1px">y.kobayashi@studio.unibo.it</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--emerald-light);border:1px solid var(--emerald-mid);border-radius:12px">
+              <span style="font-size:20px">✓</span>
+              <div><div style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;color:var(--emerald)">Erasmus acceptance letter uploaded</div><div style="font-size:11px;color:#065F46;margin-top:1px">Verified by RoomPass · Feb 2025 intake</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;cursor:pointer" onclick="showToast('📸 Upload ID to get verified')">
+              <span style="font-size:20px">○</span>
+              <div><div style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:var(--text2)">ID verification pending</div><div style="font-size:11px;color:var(--text3);margin-top:1px">Upload passport or student ID to complete</div></div>
+              <button style="margin-left:auto;background:var(--coral);color:white;border:none;border-radius:8px;padding:6px 12px;font-size:11px;font-family:'Outfit',sans-serif;font-weight:700;cursor:pointer">Upload →</button>
+            </div>
+          </div>
+        </div>
+        <div style="padding:0 0 8px">
+          <button style="background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:12px 20px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:var(--text2);cursor:pointer;transition:all .15s" onclick="showToast('👋 Signed out')">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main><!-- /main -->
+
+<!-- VIRTUAL TOUR MODAL -->
+<div class="vt-overlay" id="VTMODAL" onclick="if(event.target===this)closeVT()">
+  <div class="vt-modal">
+    <div class="vt-modal-title">Virtual tour options</div>
+    <div class="vt-modal-sub">How would you like to explore this room?</div>
+    <div class="vt-opts">
+      <div class="vt-opt" onclick="showToast('🥽 Loading 360° tour…');closeVT()"><div class="vt-opt-ico">🥽</div><div class="vt-opt-lbl">360° walkthrough</div><div class="vt-opt-sub">Self-guided exploration</div></div>
+      <div class="vt-opt" onclick="showToast('🔴 Joining live tour now…');closeVT()"><div class="vt-opt-ico">🔴</div><div class="vt-opt-lbl">Join live tour</div><div class="vt-opt-sub">Host is live right now</div></div>
+      <div class="vt-opt" onclick="showToast('📸 Opening photo gallery…');closeVT()"><div class="vt-opt-ico">📸</div><div class="vt-opt-lbl">Photo gallery</div><div class="vt-opt-sub">Browse all photos</div></div>
+      <div class="vt-opt" onclick="showToast('🗓 Booking a tour time…');closeVT()"><div class="vt-opt-ico">🗓</div><div class="vt-opt-lbl">Book a tour</div><div class="vt-opt-sub">Schedule with host</div></div>
+    </div>
+    <button class="vt-close" onclick="closeVT()">Close</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="TOAST"></div>
+
+<script>
+// ── NAV ──
+function goPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  const ni=document.getElementById('nav-'+p);
+  if(ni) ni.classList.add('active');
+  if(['feed','search','post','profile'].includes(p)) window.scrollTo(0,0);
+}
+
+// ── FEED TABS ──
+function feedTab(el){
+  document.querySelectorAll('.tf-pill').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  showToast('Filtered: '+el.textContent.trim());
+}
+function togglePill(el){
+  document.querySelectorAll('.tf-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+}
+function filterFeed(v){
+  const c=document.getElementById('feed-count');
+  if(c) c.textContent=v?'('+Math.max(1,6-Math.floor(v.length/2))+' listings)':'(6 listings)';
+}
+
+// ── CARD PHOTO SLIDESHOW ──
+const cardPhotos={
+  1:['https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=85&auto=format&fit=crop','https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=85&auto=format&fit=crop','https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=85&auto=format&fit=crop'],
+  2:['https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=85&auto=format&fit=crop','https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=85&auto=format&fit=crop']
+};
+const cardIdx={1:0,2:0};
+function slideCard(id,dir){
+  const photos=cardPhotos[id];if(!photos)return;
+  cardIdx[id]=(cardIdx[id]+dir+photos.length)%photos.length;
+  const img=document.getElementById('ci-'+id);
+  if(img){img.style.opacity='0';setTimeout(()=>{img.src=photos[cardIdx[id]];img.style.opacity='1';},150)}
+  const dots=document.getElementById('md-'+id);
+  if(dots)[...dots.children].forEach((d,i)=>d.classList.toggle('active',i===cardIdx[id]));
+}
+document.querySelectorAll('.car-img').forEach(img=>{img.style.transition='opacity .2s ease'});
+
+// ── LIKES ──
+function like(bid,cid){
+  const btn=document.getElementById(bid);
+  const cnt=document.getElementById(cid);
+  const ico=btn.querySelector('.ico');
+  const liked=ico.textContent==='❤️';
+  ico.textContent=liked?'🤍':'❤️';
+  cnt.textContent=parseInt(cnt.textContent)+(liked?-1:1);
+  btn.classList.toggle('liked',!liked);
+}
+
+// ── POST ──
+function swPT(t){
+  document.getElementById('pt-pass').classList.toggle('active',t==='pass');
+  document.getElementById('pt-find').classList.toggle('active',t==='find');
+}
+function toggleSW(id){document.getElementById(id).classList.toggle('on')}
+
+// ── CHAT ──
+const replies=["Great! I'll confirm with the landlord 🏠","The contract is already in English 👍","Feel free to show your parents the 360° tour 🥹","See you in Bologna! 🍝 🎓","I can also send you the full floor plan if you'd like!","The housemates are really friendly — 2 Italians and a German 😊"];
+function sendMsg(){
+  const inp=document.getElementById('CI');
+  const v=inp.value.trim();if(!v)return;
+  const m=document.getElementById('MSGS');
+  const d=document.createElement('div');
+  d.className='msg out';
+  d.innerHTML=`<div class="mbub">${v}</div><div class="mtime">${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div>`;
+  m.appendChild(d);inp.value='';m.scrollTop=m.scrollHeight;
+  setTimeout(()=>{
+    const r=document.createElement('div');
+    r.className='msg in';
+    r.innerHTML=`<div class="mbub">${replies[Math.floor(Math.random()*replies.length)]}</div><div class="mtime">${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div>`;
+    m.appendChild(r);m.scrollTop=m.scrollHeight;
+  },1100);
+}
+function switchChat(el,name,status,bg,tc,init){
+  document.querySelectorAll('.chat-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('cd-name').textContent=name;
+  document.getElementById('cd-status').textContent=status;
+  const av=document.getElementById('cd-av');
+  av.textContent=init;av.style.background='#'+bg;av.style.color='#'+tc;
+  const inp=document.getElementById('CI');
+  if(inp) inp.placeholder='Message '+name.split(' ')[0]+'…';
+}
+
+// ── VIRTUAL TOUR ──
+function openVT(){document.getElementById('VTMODAL').classList.add('open')}
+function closeVT(){document.getElementById('VTMODAL').classList.remove('open')}
+
+// ── TOAST ──
+let toastT;
+function showToast(msg){
+  const t=document.getElementById('TOAST');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// Scroll chat to bottom on load
+document.addEventListener('DOMContentLoaded',()=>{
+  const m=document.getElementById('MSGS');
+  if(m) m.scrollTop=m.scrollHeight;
+});
+</script>
+</body>
+</html>
